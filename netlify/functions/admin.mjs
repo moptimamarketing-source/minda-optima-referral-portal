@@ -50,6 +50,7 @@ const SETTINGS_KEYS = [
   'user_manual_link',
   'welcome_audio_enabled', 'welcome_audio_url', 'welcome_audio_label',
   'leads_referral_link',
+  'register_url',
 ];
 const COMMUNITY_COLORS = ['telegram', 'whatsapp', 'brand'];
 const REQUIRED_IMAGE_SETTINGS = [
@@ -63,7 +64,7 @@ const OPTIONAL_IMAGE_SETTINGS = [
   'reward_email_header_image', 'reward_email_image1', 'reward_email_image2',
   'reward_poster_rebat_yuran', 'reward_poster_voucher_buku', 'reward_poster_tng',
 ];
-const OPTIONAL_URL_SETTINGS = ['video_url', 'video2_url', 'privacy_policy_link', 'user_manual_link', 'welcome_audio_url', 'leads_referral_link'];
+const OPTIONAL_URL_SETTINGS = ['video_url', 'video2_url', 'privacy_policy_link', 'user_manual_link', 'welcome_audio_url', 'leads_referral_link', 'register_url'];
 const OPTIONAL_TEXT_SETTINGS = [
   'video_title', 'video_desc', 'reward_terms_rebat_yuran', 'reward_terms_voucher_buku', 'reward_terms_tng',
   'reward_email_heading_rebat_yuran', 'reward_email_subtitle_rebat_yuran',

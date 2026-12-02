@@ -42,8 +42,12 @@
   }
 
   // Kod dibawa ke borang pendaftaran melalui UTM parameters. vid menyambung klik dengan pendaftaran.
-  function registerUrl(code) {
-    const u = new URL(cfg.REGISTER_URL);
+  // Link borang admin-editable (Content Editor > Pendaftaran); cfg.REGISTER_URL ialah fallback
+  // kalau admin belum set atau settings gagal dimuat.
+  async function registerUrl(code) {
+    if (typeof MO !== 'undefined' && MO.settingsReady) await MO.settingsReady.catch(() => {});
+    const base = (typeof MO !== 'undefined' && MO.settings?.register_url) || cfg.REGISTER_URL;
+    const u = new URL(base);
     u.searchParams.set('utm_source', 'referral');
     u.searchParams.set('utm_term', code);
     u.searchParams.set('vid', visitorId());
@@ -106,7 +110,7 @@
       });
       if (!r.found) throw fail(404, 'Kod rujukan tidak dijumpai.');
       landingCode = r.code;
-      return { code: r.code, referrerName: r.referrerName, registerUrl: registerUrl(r.code) };
+      return { code: r.code, referrerName: r.referrerName, registerUrl: await registerUrl(r.code) };
     }
 
     if (method === 'POST' && path === '/api/auth/send-otp') {

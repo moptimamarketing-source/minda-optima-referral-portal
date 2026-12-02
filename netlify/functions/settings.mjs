@@ -26,6 +26,7 @@ const PUBLIC_KEYS = [
   'community_enabled',
   'user_manual_link',
   'welcome_audio_enabled', 'welcome_audio_url', 'welcome_audio_label',
+  'register_url',
 ];
 
 const json = (status, body, cacheControl) => new Response(JSON.stringify(body), {
